@@ -1,0 +1,5 @@
+# TARS reads this file at the service's configured base branch. Set the
+# service's base_branch to main as well: the first read happens before these
+# overrides are known.
+base_branch: main
+draft: false
