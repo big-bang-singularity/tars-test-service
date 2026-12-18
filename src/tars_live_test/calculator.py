@@ -6,3 +6,10 @@ def add(left: int, right: int) -> int:
 def subtract(left: int, right: int) -> int:
     """Return the difference of two integers (left minus right)."""
     return left - right
+
+
+def divide(a: float, b: float) -> float:
+    """Return the quotient a divided by b as a float, raising ValueError when b is zero."""
+    if b == 0:
+        raise ValueError("cannot divide by zero")
+    return a / b
