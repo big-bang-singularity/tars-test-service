@@ -1,5 +1,7 @@
+import pytest
+
 from tars_live_test import add
-from tars_live_test.calculator import subtract
+from tars_live_test.calculator import divide, subtract
 
 
 def test_add() -> None:
@@ -16,3 +18,14 @@ def test_subtract_negative_result() -> None:
 
 def test_subtract_zero_result() -> None:
     assert subtract(4, 4) == 0
+
+
+def test_divide_returns_float() -> None:
+    result = divide(6, 3)
+    assert result == 2.0
+    assert isinstance(result, float)
+
+
+def test_divide_by_zero_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^cannot divide by zero$"):
+        divide(1, 0)
