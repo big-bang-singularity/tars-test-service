@@ -26,6 +26,10 @@ def test_divide_returns_float() -> None:
     assert isinstance(result, float)
 
 
+def test_divide_accepts_keyword_arguments() -> None:
+    assert divide(a=6, b=3) == 2.0
+
+
 def test_divide_by_zero_raises_value_error() -> None:
     with pytest.raises(ValueError, match="^cannot divide by zero$"):
         divide(1, 0)

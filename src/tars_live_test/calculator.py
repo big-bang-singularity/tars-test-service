@@ -8,8 +8,8 @@ def subtract(left: int, right: int) -> int:
     return left - right
 
 
-def divide(left: float, right: float) -> float:
-    """Return the quotient of two numbers as a float, raising ValueError when dividing by zero."""
-    if right == 0:
+def divide(a: float, b: float) -> float:
+    """Return the quotient a divided by b as a float, raising ValueError when b is zero."""
+    if b == 0:
         raise ValueError("cannot divide by zero")
-    return left / right
+    return a / b
