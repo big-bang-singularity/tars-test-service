@@ -13,3 +13,10 @@ def divide(a: float, b: float) -> float:
     if b == 0:
         raise ValueError("cannot divide by zero")
     return a / b
+
+
+def modulo(a: float, b: float) -> float:
+    """Return the remainder of a divided by b, raising ValueError when b is zero."""
+    if b == 0:
+        raise ValueError("cannot take modulo by zero")
+    return a % b
