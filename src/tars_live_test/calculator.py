@@ -20,3 +20,10 @@ def modulo(a: float, b: float) -> float:
     if b == 0:
         raise ValueError("cannot take modulo by zero")
     return a % b
+
+
+def absolute(value: float) -> float:
+    """Return the absolute value of an int or float, raising TypeError for any other type."""
+    if not isinstance(value, (int, float)):
+        raise TypeError("absolute needs a number")
+    return abs(value)
