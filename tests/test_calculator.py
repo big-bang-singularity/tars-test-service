@@ -1,7 +1,7 @@
 import pytest
 
 from tars_live_test import add
-from tars_live_test.calculator import divide, modulo, subtract
+from tars_live_test.calculator import absolute, divide, modulo, subtract
 
 
 def test_add() -> None:
@@ -42,3 +42,20 @@ def test_modulo_returns_remainder() -> None:
 def test_modulo_by_zero_raises_value_error() -> None:
     with pytest.raises(ValueError, match="^cannot take modulo by zero$"):
         modulo(1, 0)
+
+
+def test_absolute_negative_int() -> None:
+    assert absolute(-3) == 3
+
+
+def test_absolute_float() -> None:
+    assert absolute(2.5) == 2.5
+
+
+def test_absolute_negative_float() -> None:
+    assert absolute(-2.5) == 2.5
+
+
+def test_absolute_non_number_raises_type_error() -> None:
+    with pytest.raises(TypeError, match="^absolute needs a number$"):
+        absolute("x")
