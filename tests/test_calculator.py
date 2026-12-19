@@ -1,7 +1,7 @@
 import pytest
 
 from tars_live_test import add
-from tars_live_test.calculator import divide, subtract
+from tars_live_test.calculator import divide, modulo, subtract
 
 
 def test_add() -> None:
@@ -33,3 +33,12 @@ def test_divide_accepts_keyword_arguments() -> None:
 def test_divide_by_zero_raises_value_error() -> None:
     with pytest.raises(ValueError, match="^cannot divide by zero$"):
         divide(1, 0)
+
+
+def test_modulo_returns_remainder() -> None:
+    assert modulo(7, 3) == 1
+
+
+def test_modulo_by_zero_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^cannot take modulo by zero$"):
+        modulo(1, 0)
