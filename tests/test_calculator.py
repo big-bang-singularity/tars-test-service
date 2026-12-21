@@ -80,3 +80,8 @@ def test_sign_negative_float() -> None:
 def test_sign_non_number_raises_type_error() -> None:
     with pytest.raises(TypeError, match="^sign needs a number$"):
         sign("x")
+
+
+def test_sign_nan_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^sign is undefined for NaN$"):
+        sign(float("nan"))

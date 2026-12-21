@@ -1,3 +1,6 @@
+import math
+
+
 def add(left: int, right: int) -> int:
     """Return the sum of two integers."""
     return left + right
@@ -30,9 +33,11 @@ def absolute(value: float) -> float:
 
 
 def sign(value: float) -> int:
-    """Return -1, 0 or 1 for a negative, zero or positive int or float, raising TypeError for any other type."""
+    """Return -1, 0 or 1 for a negative, zero or positive int or float, raising TypeError for any other type and ValueError for NaN."""
     if not isinstance(value, (int, float)):
         raise TypeError("sign needs a number")
+    if isinstance(value, float) and math.isnan(value):
+        raise ValueError("sign is undefined for NaN")
     if value > 0:
         return 1
     if value < 0:
