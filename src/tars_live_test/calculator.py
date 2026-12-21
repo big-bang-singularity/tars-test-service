@@ -27,3 +27,14 @@ def absolute(value: float) -> float:
     if not isinstance(value, (int, float)):
         raise TypeError("absolute needs a number")
     return abs(value)
+
+
+def sign(value: float) -> int:
+    """Return -1, 0 or 1 for a negative, zero or positive int or float, raising TypeError for any other type."""
+    if not isinstance(value, (int, float)):
+        raise TypeError("sign needs a number")
+    if value > 0:
+        return 1
+    if value < 0:
+        return -1
+    return 0
