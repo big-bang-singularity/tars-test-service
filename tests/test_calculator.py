@@ -1,7 +1,7 @@
 import pytest
 
 from tars_live_test import add
-from tars_live_test.calculator import absolute, divide, modulo, subtract
+from tars_live_test.calculator import absolute, divide, modulo, sign, subtract
 
 
 def test_add() -> None:
@@ -59,3 +59,29 @@ def test_absolute_negative_float() -> None:
 def test_absolute_non_number_raises_type_error() -> None:
     with pytest.raises(TypeError, match="^absolute needs a number$"):
         absolute("x")
+
+
+def test_sign_negative_int() -> None:
+    assert sign(-3) == -1
+
+
+def test_sign_zero() -> None:
+    assert sign(0) == 0
+
+
+def test_sign_positive_float() -> None:
+    assert sign(2.5) == 1
+
+
+def test_sign_negative_float() -> None:
+    assert sign(-0.5) == -1
+
+
+def test_sign_non_number_raises_type_error() -> None:
+    with pytest.raises(TypeError, match="^sign needs a number$"):
+        sign("x")
+
+
+def test_sign_nan_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^sign is undefined for NaN$"):
+        sign(float("nan"))
