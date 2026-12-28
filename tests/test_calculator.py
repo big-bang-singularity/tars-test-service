@@ -1,7 +1,7 @@
 import pytest
 
 from tars_live_test import add
-from tars_live_test.calculator import absolute, divide, modulo, sign, subtract
+from tars_live_test.calculator import absolute, clamp, divide, modulo, sign, subtract
 
 
 def test_add() -> None:
@@ -85,3 +85,25 @@ def test_sign_non_number_raises_type_error() -> None:
 def test_sign_nan_raises_value_error() -> None:
     with pytest.raises(ValueError, match="^sign is undefined for NaN$"):
         sign(float("nan"))
+
+
+def test_clamp_above_range_returns_high() -> None:
+    assert clamp(5, 0, 3) == 3
+
+
+def test_clamp_below_range_returns_low() -> None:
+    assert clamp(-1, 0, 3) == 0
+
+
+def test_clamp_float_within_range_is_unchanged() -> None:
+    assert clamp(2.5, 0, 3) == 2.5
+
+
+def test_clamp_low_greater_than_high_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^clamp needs low <= high$"):
+        clamp(1, 3, 0)
+
+
+def test_clamp_non_number_raises_type_error() -> None:
+    with pytest.raises(TypeError, match="^clamp needs numbers$"):
+        clamp("x", 0, 1)
