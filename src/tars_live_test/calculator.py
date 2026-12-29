@@ -33,9 +33,11 @@ def absolute(value: float) -> float:
 
 
 def clamp(value: float, low: float, high: float) -> float:
-    """Return value limited to the range low..high, raising TypeError for non-numbers and ValueError when low is greater than high."""
+    """Return value limited to the range low..high, raising TypeError for non-numbers, ValueError for NaN and ValueError when low is greater than high."""
     if not all(isinstance(item, (int, float)) for item in (value, low, high)):
         raise TypeError("clamp needs numbers")
+    if any(isinstance(item, float) and math.isnan(item) for item in (value, low, high)):
+        raise ValueError("clamp is undefined for NaN")
     if low > high:
         raise ValueError("clamp needs low <= high")
     return min(max(value, low), high)

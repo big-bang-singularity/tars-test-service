@@ -107,3 +107,18 @@ def test_clamp_low_greater_than_high_raises_value_error() -> None:
 def test_clamp_non_number_raises_type_error() -> None:
     with pytest.raises(TypeError, match="^clamp needs numbers$"):
         clamp("x", 0, 1)
+
+
+def test_clamp_nan_value_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^clamp is undefined for NaN$"):
+        clamp(float("nan"), 0, 3)
+
+
+def test_clamp_nan_low_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^clamp is undefined for NaN$"):
+        clamp(1, float("nan"), 3)
+
+
+def test_clamp_nan_high_raises_value_error() -> None:
+    with pytest.raises(ValueError, match="^clamp is undefined for NaN$"):
+        clamp(1, 0, float("nan"))
